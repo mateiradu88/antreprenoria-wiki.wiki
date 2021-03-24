@@ -18,5 +18,5 @@ We break down the code for each feature individually on the pages linked below.
 
 - [SignUp System](./SignUp-System)
 - [Mentor Dashboard](./Mentor-Dashboard)
-- [Mentee Onbording](./Mentor-Onboarding)
+- [Mentee Onbording](./Mentee-Onboarding)
 - [Mentee Dashboard](./Mentee-Dashboard)
