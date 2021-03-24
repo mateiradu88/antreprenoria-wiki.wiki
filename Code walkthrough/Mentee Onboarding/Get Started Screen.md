@@ -2,7 +2,7 @@
 
 This page represents a short brief for the mentee looking to fiond a mentor, this is how the mentees enter the quiz that pairs them with appropriate mentors.
 
-It is made up of 3 elements spaced out by 3 SizedBox elements with fixed and relative sizes.
+It is made up of 3 elements spaced out by 3 SizedBox elements with fixed and relative sizes.  
 
 ![Get started page](./images/Get_started.jpg)
 
