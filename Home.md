@@ -1,1 +1,9 @@
-Welcome to the antreprenoria-wiki wiki!
+# Antreprenoria Documentation
+
+This is a flutter app developed for connecting mentors to mentees.
+
+The documentation is divided into these two main parts:
+
+ - [Configuration guide](https://www.google.com)
+ - [Code walkthrough](https://www.google.com)
+
