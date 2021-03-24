@@ -4,7 +4,7 @@
 
 ### Database
 
-We are curentlly using Firebase's [Firestore](https://firebase.google.com/docs/firestore) as our database, with plans to implement a custom database X for X features. We are using Firestore to store user data and configurable application data (which may need to be changed on the go, eg. onboarding questions). For more about how our database is structured, check out [this page](./).
+We are curentlly using Firebase's [Firestore](https://firebase.google.com/docs/firestore) as our database, with plans to implement ***a custom database X for X features***. We are using Firestore to store user data and configurable application data (which may need to be changed on the go, eg. onboarding questions). For more about how our database is structured, check out [this page](./Database).
 
 ### Aplication
 
@@ -16,6 +16,6 @@ The application is written in [Flutter](https://flutter.dev/) because it allows 
 
 We break down the code for each feature individually on the pages linked below.
 
-- [Login System](./)
+- [Login System](./Login-System)
 - [Mentee Onboarding](./)
 - [Mentor Onboarding](./)
