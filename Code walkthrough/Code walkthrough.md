@@ -16,7 +16,7 @@ The application is written in [Flutter](https://flutter.dev/) because it allows 
 
 We break down the code for each feature individually on the pages linked below.
 
-- [Login System](./Login-System)
-- [Onboarding](./Onboarding)
+- [SignUp System](./SignUp-System)
 - [Mentor Dashboard](./Mentor-Dashboard)
+- [Mentee Onbording](./Mentor-Onboarding)
 - [Mentee Dashboard](./Mentee-Dashboard)
