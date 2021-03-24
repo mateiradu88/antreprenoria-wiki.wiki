@@ -265,26 +265,24 @@ When used, the search bar replaces the possible answers with the ones that match
 ### Next question button (FAB)
 
 ```dart
-                SizedBox(height: 10,), /////SPACER
-                FlatButton(
-                  child: Text(
-                    'Next pg',
-                    style: TextStyle(
-                        color: const Color(0xffff3737),
-                        fontWeight: FontWeight.w500,
-                        fontSize: 20),
-
-                  ),
-                  onPressed: () {
-                    print(_screenTopPadding);
-
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => question2(),
-                        ));
-                  },
-                ),
+SizedBox(height: 10,), /////SPACER
+FlatButton(
+  child: Text(
+    'Next pg',
+    style: TextStyle(
+        color: const Color(0xffff3737),
+        fontWeight: FontWeight.w500,
+        fontSize: 20),
+  ),
+  onPressed: () {
+    print(_screenTopPadding);
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => question2(),
+        ));
+  },
+),
 ```
 
 ### Possible Answers FutureBuilder
@@ -293,10 +291,9 @@ When used, the search bar replaces the possible answers with the ones that match
                 SizedBox(height: 10,), /////SPACER
                 Flexible(
                   child: Container(
-                    // height: MediaQuery.of(context).size.height - 20,
                       margin: EdgeInsets.only(top: 10, left: 10, right: 10),
                       child: Center(
-                        child: FutureBuilder(
+                        child: FutureBuilder(       //////THIS SECTION FETCHES THE POSSIBLE ANSWERS AND DISPLAYS THEM AS INDIVIDUAL CHECKBOXES (CheckboxListTile)
                            future: _fetchServices(),
                             builder: (context, snapshot) {
                               if (snapshot.hasData) {
@@ -340,7 +337,7 @@ When used, the search bar replaces the possible answers with the ones that match
                             }),
                       )),
                 )
-
+                ////// END OF BUILDER
 
 
               ],
