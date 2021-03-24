@@ -55,8 +55,8 @@ class _State extends State<getStartedMentee> {
                       ),
                     ],
                   ),),
-                SizedBox(height: MediaQuery.of(context).size.height*0.4,), ///trebuie refacuta distanta asta pt telefoane gen nexus 5
-                Container(
+                SizedBox(height: MediaQuery.of(context).size.height*0.4,), /// SPACER (needs to be fixed on smaller screens eg. Nexus 5)
+                Container(                                        //////////// Simple Flat button that starts the quiz
                   margin: EdgeInsets.only(left: 180),
                   child: FlatButton(
                     onPressed: () {
