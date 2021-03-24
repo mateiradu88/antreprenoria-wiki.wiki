@@ -1,6 +1,6 @@
 # Get Started Screen
 
-![Image of Yaktocat](./Get_started.jpg)
+![Image of Yaktocat](./images/Get_started.jpg)
 
 ```dart
 Container(
