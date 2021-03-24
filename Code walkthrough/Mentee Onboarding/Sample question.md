@@ -100,155 +100,165 @@ The elements, ordered by the way they appear in the code are:
 We chose to implemet this as differently coloured '.'s
 
 ```dart
-                        ///Progress dots
-                        Container(
-                          margin: EdgeInsets.only(top: 30, left: 20, right: 20),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                margin: EdgeInsets.only(right: 45),
-                                child: Container(
-                                  width: 10,
-                                  height: 10,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    shape: BoxShape.circle,
-                                  ),
-                                )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 45),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 45),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 45),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 45),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 45),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(right: 0),
-                                  child: Container(
-                                    width: 10,
-                                    height: 10,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                              ),
-                            ],
-                          ),
-                        ),
-                        ///end Progress Dots
+///Progress dots
+Container(
+  margin: EdgeInsets.only(top: 30, left: 20, right: 20),
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Container(
+        margin: EdgeInsets.only(right: 45),
+        child: Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+          ),
+        )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 45),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 45),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 45),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 45),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 45),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+      Container(
+          margin: EdgeInsets.only(right: 0),
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: Colors.grey,
+              shape: BoxShape.circle,
+            ),
+          )
+      ),
+    ],
+  ),
+),
+///end Progress Dots
 ```
+### The Question Statement
+
+Simple textbox displaying the quetion to be answered by the Mentee.
 
 ```dart
 
-                        ///Intrebarea
-                        Container(
-                          margin: EdgeInsets.only(top:30),
-                          child: RichText(
-                            text: TextSpan(
-                              text: 'In ce',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w400,),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: ' industrie ',
-                                    style: TextStyle(color: Color(0xff2f80ed))),
-                                TextSpan(
-                                    text: 'este afacerea ta?',
-                                    style: TextStyle(color: Colors.white)),
-                              ],
-                            ),
-                          ),
-                        ),
+///The Question Statement
+Container(
+  margin: EdgeInsets.only(top:30),
+  child: RichText(
+    text: TextSpan(
+      text: 'In ce',
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 20,
+        fontWeight: FontWeight.w400,),
+      children: <TextSpan>[
+        TextSpan(
+            text: ' industrie ',
+            style: TextStyle(color: Color(0xff2f80ed))),
+        TextSpan(
+            text: 'este afacerea ta?',
+            style: TextStyle(color: Colors.white)),
+      ],
+    ),
+  ),
+),
+```
 
-                        ///search bar
-                        Container(
-                          margin: EdgeInsets.all(20),
-                          height: 50,
-                          child: Theme(
-                            data: new ThemeData(
-                              primaryColor: Colors.white,
-                            ),
-                            child: TextField(
-                              style: TextStyle(color: Colors.white),
-                              cursorColor: Colors.white,
-                              controller: SearchController,
-                              decoration: InputDecoration(
-                                suffixIcon: IconButton(
-                                  onPressed: () => print('a'),
-                                  icon: Icon(Icons.search, color: Colors.white,),
-                                ),
-                                focusedBorder: const OutlineInputBorder(
-                                  borderSide: const BorderSide(color: Colors.white, width: 2.0),
-                                ),
-                                enabledBorder: const OutlineInputBorder(
-                                  borderSide: const BorderSide(color: Colors.white, width: 2.0),
-                                ),
-                                hintText: 'Cautare',
-                                hintStyle: TextStyle(color: Colors.grey),
+### Search bar
 
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+When used, the search bar replaces the possible answers with the ones that match the query.
+
+```dart
+        ///search bar
+        Container(
+          margin: EdgeInsets.all(20),
+          height: 50,
+          child: Theme(
+            data: new ThemeData(
+              primaryColor: Colors.white,
+            ),
+            child: TextField(
+              style: TextStyle(color: Colors.white),
+              cursorColor: Colors.white,
+              controller: SearchController,
+              decoration: InputDecoration(
+                suffixIcon: IconButton(
+                  onPressed: () => print('a'),
+                  icon: Icon(Icons.search, color: Colors.white,),
                 ),
-                ///s a terminat headerul
-                ///
+                focusedBorder: const OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.white, width: 2.0),
+                ),
+                enabledBorder: const OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.white, width: 2.0),
+                ),
+                hintText: 'Cautare',
+                hintStyle: TextStyle(color: Colors.grey),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+/// END OF HEADER
+```
+
+```dart
                 SizedBox(height: 10,),
                 FlatButton(
                   child: Text(
