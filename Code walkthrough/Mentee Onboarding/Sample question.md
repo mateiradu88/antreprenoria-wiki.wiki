@@ -97,6 +97,8 @@ The elements, ordered by the way they appear in the code are:
 
 ### Progress Bar
 
+We chose to implemet this as differently coloured '.'s
+
 ```dart
                         ///Progress dots
                         Container(
