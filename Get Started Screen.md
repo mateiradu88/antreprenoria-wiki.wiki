@@ -1,6 +1,8 @@
 # Get Started Screen
 
-![Image of Yaktocat](./images/Get_started.jpg)
+This page represents a short brief for the mentee looking to fiond a mentor, this is how the mentees enter the quiz that pairs them with appropriate mentors.
+
+![Get started page](./images/Get_started.jpg)
 
 ```dart
 Container(
