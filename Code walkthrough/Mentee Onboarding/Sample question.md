@@ -4,7 +4,7 @@ This page is a sample of the Question pages in the quiz. The Mentee is expected 
 
 ![Sample question](./images/Sample_question.jpg)
 
-This section of the code is the header and the set up of the server connection.
+This section of the code is the head and the set up of the server connection.
 
 ```dart
 import "package:flutter/material.dart";
@@ -53,6 +53,17 @@ class _State extends State<question1> {
 
 This is where the page body starts.
 
+The elements, ordered by the way they appear in the code are:
+- Header
+  - Progress Bar
+  - The Question Statement
+  - Search Box / Nav Bar
+- Content
+  - Next question button (FAB)
+  - Possible Answers FutureBuilder
+
+## Header
+
 ```dart
   @override
   Widget build(BuildContext context) {
@@ -69,13 +80,11 @@ This is where the page body starts.
             child: Column(
               children: <Widget>[
                 Container(
-                  ///TODO de adaugat cu procentaje din ecran
                   padding: _screenTopPadding < 30.0
-                      ? EdgeInsets.fromLTRB(00.0, 10.0, 0.0, 0.0) //telefoane vechi gen nexus 5
-                      : EdgeInsets.fromLTRB(00.0, 30.0, 0.0, 0.0), //telefoane din ultimii ani
+                      ? EdgeInsets.fromLTRB(00.0, 10.0, 0.0, 0.0) // FOR OLD PHONES
+                      : EdgeInsets.fromLTRB(00.0, 30.0, 0.0, 0.0), // FOR NEWER PHONES
                   width: _screenSize.width,
-                  height: _screenTopPadding < 30.0 ? 200.0 : 220.0,
-                  /// dupa ? e fara notch si dupa : e cu notch
+                  height: _screenTopPadding < 30.0 ? 200.0 : 220.0,  //WITH AND WITHOUT NOTCH
 
                   decoration: BoxDecoration(
                       color: Color(0xff0a213d),
@@ -84,7 +93,11 @@ This is where the page body starts.
                   child: Container(
                     child: Column(
                       children: [
+```
 
+### Progress Bar
+
+```dart
                         ///Progress dots
                         Container(
                           margin: EdgeInsets.only(top: 30, left: 20, right: 20),
@@ -172,6 +185,9 @@ This is where the page body starts.
                           ),
                         ),
                         ///end Progress Dots
+```
+
+```dart
 
                         ///Intrebarea
                         Container(
