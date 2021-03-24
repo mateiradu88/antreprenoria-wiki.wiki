@@ -1,3 +1,11 @@
+# Sample question
+
+This page is a sample of the Question pages in the quiz. The Mentee is expected to complete all of the questions to get shown a list of compatible mentors. The data from this form is then stored in FireStore.
+
+![Sample question](./images/Sample_question.jpg)
+
+This section of the code is the header and the set up of the server connection.
+
 ```dart
 import "package:flutter/material.dart";
 import 'package:flutter/material.dart';
@@ -19,18 +27,16 @@ class _State extends State<question1> {
   bool isInitialized;
   List<bool> CheckedItems;
 
-  Future<String> _fetchServices() async {
-    print("aici");
+  Future<String> _fetchServices() async {       /////// THIS SECTION CONNECTS TO THE SERVER ***ASK ALEX FOR MORE DATA***
     final response = await http.get('http://10.0.2.2:5000/api/service');
     DataListServices = json.decode(response.body);
     print(DataListServices);
     print(DataListServices.length);
-    // CheckedItems = List.filled(DataListServices.length, false);
 
 
-    if(isInitialized == false)
+    if(isInitialized == false)                   ////// THIS INITIALISES THE CheckedItems LIST SO IT WON'T RESET ON SETSTATE
     {
-      CheckedItems = List.filled(DataListServices.length, false); /// problema era ca, fara isInitialized, mie imi facea initializarea de checkedItems cu false la fiecare setState
+      CheckedItems = List.filled(DataListServices.length, false); 
       isInitialized = true;
     }
 
@@ -43,7 +49,11 @@ class _State extends State<question1> {
     isInitialized = false;
   }
 
+```
 
+This is where the page body starts.
+
+```dart
   @override
   Widget build(BuildContext context) {
 
