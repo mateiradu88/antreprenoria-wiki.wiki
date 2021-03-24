@@ -54,13 +54,13 @@ class _State extends State<question1> {
 This is where the page body starts.
 
 The elements, ordered by the way they appear in the code are:
-- Header
-  - Progress Bar
-  - The Question Statement
-  - Search Box / Nav Bar
-- Content
-  - Next question button (FAB)
-  - Possible Answers FutureBuilder
+- [Header](#header)
+  - [Progress Bar](#progress-bar)
+  - [The Question Statement](#the-question-statement)
+  - [Search Box / Nav Bar](#search-bar)
+- [Content](#content)
+  - [Next question button (FAB)]()
+  - [Possible Answers FutureBuilder]()
 
 ## Header
 
@@ -188,6 +188,7 @@ Container(
 ),
 ///end Progress Dots
 ```
+
 ### The Question Statement
 
 Simple textbox displaying the quetion to be answered by the Mentee.
@@ -258,8 +259,12 @@ When used, the search bar replaces the possible answers with the ones that match
 /// END OF HEADER
 ```
 
+## Content
+
+### Next question button (FAB)
+
 ```dart
-                SizedBox(height: 10,),
+                SizedBox(height: 10,), /////SPACER
                 FlatButton(
                   child: Text(
                     'Next pg',
@@ -279,7 +284,12 @@ When used, the search bar replaces the possible answers with the ones that match
                         ));
                   },
                 ),
-                SizedBox(height: 10,),
+```
+
+### Possible Answers FutureBuilder
+
+```dart
+                SizedBox(height: 10,), /////SPACER
                 Flexible(
                   child: Container(
                     // height: MediaQuery.of(context).size.height - 20,
