@@ -262,6 +262,8 @@ When used, the search bar replaces the possible answers with the ones that match
 
 ## Content
 
+In this section of the code we have the main content of the page, the possible answers to the quiz the mentee is taking and an interactive Floating Action Button.
+
 ### Next question button (FAB)
 
 This is just a simple Flat Button that links the user to the next page of the quiz.
