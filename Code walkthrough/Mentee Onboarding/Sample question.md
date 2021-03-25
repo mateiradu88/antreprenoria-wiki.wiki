@@ -1,6 +1,6 @@
 # Sample question
 
-This page is a sample of the Question pages in the quiz. The Mentee is expected to complete all of the questions to get shown a list of compatible mentors. The data from this form is then stored in FireStore.
+This page is a sample of the Question pages in the quiz. The Mentee is expected to complete all of the questions to get shown a list of compatible mentors. The data from this form will be then stored using Firestore (Not yet developed).
 
 ![Sample question](./images/Sample_question.jpg)
 
