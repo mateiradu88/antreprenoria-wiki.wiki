@@ -264,6 +264,8 @@ When used, the search bar replaces the possible answers with the ones that match
 
 ### Next question button (FAB)
 
+This is just a simple Flat Button that links the user to the next page of the quiz.
+
 ```dart
 SizedBox(height: 10,), /////SPACER
 FlatButton(
@@ -286,6 +288,8 @@ FlatButton(
 ```
 
 ### Possible Answers FutureBuilder
+
+This is a Builder widget that displays the list op possible answers as a lst of CheckboxListTile components and returns an empty container if something went wrong.
 
 ```dart
                 SizedBox(height: 10,), /////SPACER
