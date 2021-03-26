@@ -227,65 +227,70 @@ In this section of the code we have the main content of the page, the possible a
 
 ### Possible Answers FutureBuilder
 
-This is a Builder widget that displays the list op possible answers as a lst of CheckboxListTile components and returns an empty container if something went wrong.
+This is a Builder widget that displays the list of possible answers as a lst of CheckboxListTile components and returns a loading animation until it receives the data.
+
+***Alex, do you belive we need more comments?***
 
 ```dart
-                SizedBox(height: 10,), /////SPACER
-                Flexible(
-                  child: Container(
-                      margin: EdgeInsets.only(top: 10, left: 10, right: 10),
-                      child: Center(
-                        child: FutureBuilder(       //////THIS SECTION FETCHES THE POSSIBLE ANSWERS AND DISPLAYS THEM AS INDIVIDUAL CHECKBOXES (CheckboxListTile)
-                           future: _fetchServices(),
-                            builder: (context, snapshot) {
-                              if (snapshot.hasData) {
-                                return ListView.builder(
-                                    padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
-                                     itemCount: DataListServices.length,
-                                    itemBuilder: (BuildContext context, int index) {
-                                      return new Card(
-                                        child: new Container(
-                                          padding: new EdgeInsets.all(10.0),
-                                          child: Column(
-                                            children: <Widget>[
-                                              new CheckboxListTile(
-                                                activeColor: Colors.red,
-                                                dense: true,
-                                                //font change
-                                                title: new Text(
-                                                  DataListServices[index]['ServiceName'],
-
-                                                  style: TextStyle(
-                                                      fontSize: 18,
-                                                      fontWeight: FontWeight.w400,
-                                                      letterSpacing: 0.5),
-                                                ),
-                                                 value: CheckedItems[index],
-
-                                                 onChanged: (bool val) {
-                                                   setState(() {
-                                                     CheckedItems[index] = val;
-                                                   });
-                                                 },
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      );
-                                    });
-                              } else
-                                return Container();
-                            }),
-                      )),
-                )
-                ////// END OF BUILDER
-
-
-              ],
-            )));
-  }
-}
+child: FutureBuilder(
+future: firestoreInstance.collection("MentorQuestions").doc("Question4").get()then((DocumentSnapshot documentSnapshot) {
+    return documentSnapshot.data();
+}),
+builder: (context, AsyncSnapshot < Map > snapshot) {
+    lists = [];
+    if (snapshot.hasData) {
+        lists.clear();
+        Map < dynamic, dynamic > values = snapshot.data;
+        values.forEach((key, values) {
+            lists.add(values.toString());
+        });
+        if (CheckedItems == null) {
+            values.forEach((key, values) {
+                map1[values.toString()] = false;
+            });
+            CheckedItems = List.filled(lists.length, false);
+            newDataList = lists;
+        }
+        return new ListView.builder(
+            padding: EdgeInsets.zero,
+            shrinkWrap: true,
+            itemCount: newDataList.length,
+            itemBuilder: (BuildContext context, int index) {
+                return Card(
+                    child: new Container(
+                        padding: new EdgeInsets.all(10.0),
+                        child: Column(
+                            children: < Widget > [
+                                new CheckboxListTile(
+                                    controlAffinity: ListTileControlAffinity.leading,
+                                    activeColor: Colors.red,
+                                    dense: true,
+                                    //font change
+                                    title: new Text(
+                                        newDataList[index].toString(),
+                                        style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400,
+                                            letterSpacing: 0.5),
+                                    ),
+                                    value: map1[newDataList[index].toString()],
+                                    onChanged: (bool val) {
+                                        setState(() {
+                                            map1[newDataList[index].toString()] = val;
+                                        });
+                                    },
+                                )
+                            ],
+                        ),
+                    ),
+                );
+            });
+    }
+    return Container(
+        height: 60.0,
+        child: new Center(child: new CircularProgressIndicator()),
+    );
+})),
 ```
 
 ### Next question button (FAB)
