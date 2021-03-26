@@ -1,10 +1,12 @@
 # Sample question
 
-This page is a sample of the Question pages in the quiz. The Mentee is expected to complete all of the questions to get shown a list of compatible mentors. The data from this form will be then stored using Firestore (Not yet developed).
+This page is a sample of the Question pages in the quiz. The mentees and mentors are expected to complete all of the questions to detrmine working compatibility. The data from this form will be then stored using Firestore (Not yet developed).
 
 ![Sample question](./images/Sample_question.jpg)
 
 This section of the code is the head and the set up of the server connection.
+
+## ***THIS NEEDS TO BE REDONE***
 
 ```dart
 import "package:flutter/material.dart";
@@ -60,8 +62,8 @@ The elements, ordered by the way they appear in the code are:
   - [The Question Statement](#the-question-statement)
   - [Search Box / Nav Bar](#search-bar)
 - [Content](#content)
-  - [Next question button (FAB)](#next-question-button-fab)
   - [Possible Answers FutureBuilder](#possible-answers-futurebuilder)
+  - [Next question button (FAB)](#next-question-button-fab)
 
 ## Header
 
@@ -129,52 +131,11 @@ Container(
             ),
           )
       ),
+
+        /////////// MORE DOTS HERE
+
       Container(
           margin: EdgeInsets.only(right: 45),
-          child: Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: Colors.grey,
-              shape: BoxShape.circle,
-            ),
-          )
-      ),
-      Container(
-          margin: EdgeInsets.only(right: 45),
-          child: Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: Colors.grey,
-              shape: BoxShape.circle,
-            ),
-          )
-      ),
-      Container(
-          margin: EdgeInsets.only(right: 45),
-          child: Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: Colors.grey,
-              shape: BoxShape.circle,
-            ),
-          )
-      ),
-      Container(
-          margin: EdgeInsets.only(right: 45),
-          child: Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              color: Colors.grey,
-              shape: BoxShape.circle,
-            ),
-          )
-      ),
-      Container(
-          margin: EdgeInsets.only(right: 0),
           child: Container(
             width: 10,
             height: 10,
@@ -264,31 +225,6 @@ When used, the search bar replaces the possible answers with the ones that match
 
 In this section of the code we have the main content of the page, the possible answers to the quiz the mentee is taking and an interactive Floating Action Button.
 
-### Next question button (FAB)
-
-This is just a simple Flat Button that links the user to the next page of the quiz.
-
-```dart
-SizedBox(height: 10,), /////SPACER
-FlatButton(
-  child: Text(
-    'Next pg',
-    style: TextStyle(
-        color: const Color(0xffff3737),
-        fontWeight: FontWeight.w500,
-        fontSize: 20),
-  ),
-  onPressed: () {
-    print(_screenTopPadding);
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => question2(),
-        ));
-  },
-),
-```
-
 ### Possible Answers FutureBuilder
 
 This is a Builder widget that displays the list op possible answers as a lst of CheckboxListTile components and returns an empty container if something went wrong.
@@ -350,4 +286,47 @@ This is a Builder widget that displays the list op possible answers as a lst of 
             )));
   }
 }
+```
+
+### Next question button (FAB)
+
+This is a Floating Action button used to take you to the next page.
+
+```dart
+floatingActionButton: Align(
+alignment: Alignment.bottomRight, child: Container(width: MediaQuery.of(
+        context)
+    .size
+    .width *
+    .3, child: Row(children: < Widget > [
+        Container(
+            height: 40.0,
+            width: 40.0,
+            child:
+            FloatingActionButton(
+                heroTag: 'next6',
+                backgroundColor: Colors.grey,
+                onPressed: () {
+                    Navigator.pop(context);
+                },
+                child: Icon(Icons.arrow_back_ios))),
+        Container(
+            margin: EdgeInsets.only(left: 10),
+            height: 60.0,
+            width: 60.0,
+            child:
+            FloatingActionButton(
+                heroTag: 'back6',
+                backgroundColor: Colors.blue,
+                onPressed: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => question7(),
+                        ));
+                },
+                tooltip: 'Increment',
+                child: Icon(Icons.arrow_forward_ios),
+            )),
+    ])), ));
 ```
