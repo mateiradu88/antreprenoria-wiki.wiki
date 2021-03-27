@@ -229,7 +229,6 @@ In this section of the code we have the main content of the page, the possible a
 
 This is a Builder widget that displays the list of possible answers as a lst of CheckboxListTile components and returns a loading animation until it receives the data.
 
-
 ```dart
 Flexible(
   child: Container(
