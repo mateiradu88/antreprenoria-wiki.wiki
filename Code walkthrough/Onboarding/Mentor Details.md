@@ -106,69 +106,65 @@ Container(
 ### Mentor name
 
 ```dart
-                          ///Detalii mentor header
-                          Column(
-                            children: [
-                              Container(
-                                child: RichText(
-                                  text: TextSpan(
-                                    text: 'Nume Mentor',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 26,
-                                      fontWeight: FontWeight.w400,),
-                                  ),
-                                ),
-                              ),
+///Detalii mentor header
+Column(
+  children: [
+    Container(
+      child: RichText(
+        text: TextSpan(
+          text: 'Nume Mentor',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 26,
+            fontWeight: FontWeight.w400,),
+        ),
+      ),
+    ),
 ```
 
 ### Mentor description and info
 
 ```dart
-                              Container(
-                                margin: EdgeInsets.only(top:5),
-                                child: RichText(
-                                  text: TextSpan(
-                                    text: 'Founder @ Companie',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w300,),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                  margin: EdgeInsets.only(left: 0, right: 0,top:10),
-                                  child: Divider(
-                                    color: Color(0xff2e4259),
-                                    height: 5,
-                                    thickness: 1,
-                                  )
-                              ),
-                              Container(
-                                margin: EdgeInsets.only(top:10,left:20, right:20),
-                                child: RichText(
-                                  text: TextSpan(
-                                    text: 'Descrierea mentorului va fi scrisa aici pe cateva randuri succint',
-                                    style: TextStyle(
-                                      color: Color(0xff6c7a8b),
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w300,),
-                                  ),
-                                ),
-                              ),
-
-                            ],
-                          ),
-
-
-
-                        ],
-                      ),
-                    ),
+              Container(
+                margin: EdgeInsets.only(top:5),
+                child: RichText(
+                  text: TextSpan(
+                    text: 'Founder @ Companie',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w300,),
                   ),
                 ),
-                ///END OF HEADER
+              ),
+              Container(
+                  margin: EdgeInsets.only(left: 0, right: 0,top:10),
+                  child: Divider(
+                    color: Color(0xff2e4259),
+                    height: 5,
+                    thickness: 1,
+                  )
+              ),
+              Container(
+                margin: EdgeInsets.only(top:10,left:20, right:20),
+                child: RichText(
+                  text: TextSpan(
+                    text: 'Descrierea mentorului va fi scrisa aici pe cateva randuri succint',
+                    style: TextStyle(
+                      color: Color(0xff6c7a8b),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w300,),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
+  ),
+),
+///END OF HEADER
 ```
 
 ## Content
@@ -176,152 +172,138 @@ Container(
 ### Areas of expertise FutureBuilder
 
 ```dart
-                Container(
-                  color: Color(0xffddeafc),
-                  height: 40,
-                  padding: EdgeInsets.only(left:20, top:10),
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Domenii de expertiza",
-                    style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.5),
-                  ),
-                ),
-                Container(
-                    color: Color(0xffddeafc),
-                    height: 60,
-                    padding: EdgeInsets.only(bottom: 10, left: 10, right: 10),
-                    child: FutureBuilder(
-                        future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
-
-                          return documentSnapshot.data();
-
-
-                        }),
-                        builder: (context, snapshot) {
-                          List lists = [];
-                          if (snapshot.hasData) {
-                            lists.clear();
-
-
-                            Map < dynamic, dynamic > values = snapshot.data;
-                            values.forEach((key, values) {
-                              print(values);
-                              lists.add(values);
-
-                            });
-                            if (CheckedItems == null) {
-                              CheckedItems = List.filled(lists.length, false);
-                            }
-
-                            return ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                itemCount: lists.length,
-                                itemBuilder: (BuildContext context, int index) {
-                                  return Container(
-                                    decoration: BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(20)),color: Color(0xffedf4fd),),
-                                    width: 100,
-                                    margin: EdgeInsets.all(5),
-                                    child: Center(
-                                      child: Text(
-                                        lists[index].toString(),
-                                        style: TextStyle(
-                                          color: Color(0xff2f80ed),
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w400,
-                                            letterSpacing: 0.5),
-                                      ),
-                                    ),
-                                  );
-                                });
-                          } else
-                            return Container();
-                        })),
+Container(
+  color: Color(0xffddeafc),
+  height: 40,
+  padding: EdgeInsets.only(left:20, top:10),
+  alignment: Alignment.centerLeft,
+  child: Text(
+    "Domenii de expertiza",
+    style: TextStyle(
+        color: Colors.black,
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.5),
+  ),
+),
+Container(
+    color: Color(0xffddeafc),
+    height: 60,
+    padding: EdgeInsets.only(bottom: 10, left: 10, right: 10),
+    child: FutureBuilder(
+        future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
+          return documentSnapshot.data();
+        }),
+        builder: (context, snapshot) {
+          List lists = [];
+          if (snapshot.hasData) {
+            lists.clear();
+            Map < dynamic, dynamic > values = snapshot.data;
+            values.forEach((key, values) {
+              print(values);
+              lists.add(values);
+            });
+            if (CheckedItems == null) {
+              CheckedItems = List.filled(lists.length, false);
+            }
+            return ListView.builder(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                itemCount: lists.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Container(
+                    decoration: BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(20)),color: Color(0xffedf4fd),),
+                    width: 100,
+                    margin: EdgeInsets.all(5),
+                    child: Center(
+                      child: Text(
+                        lists[index].toString(),
+                        style: TextStyle(
+                          color: Color(0xff2f80ed),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: 0.5),
+                      ),
+                    ),
+                  );
+                });
+          } else
+            return Container();
+        })),
 ```
 
 ### Various info FutureBuilder
 
 ```dart
-                Flexible(
-                  child: Container(
-                      child: Center(
-                        child: FutureBuilder(
-                            future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
+  Flexible(
+    child: Container(
+        child: Center(
+          child: FutureBuilder(
+              future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
 
-                              return documentSnapshot.data();
-
-
-                            }),
-                            builder: (context, snapshot) {
-                              List lists = [];
-                              if (snapshot.hasData) {
-                                lists.clear();
+                return documentSnapshot.data();
 
 
-                                Map < dynamic, dynamic > values = snapshot.data;
-                                values.forEach((key, values) {
-                                  print(values);
-                                  lists.add(values);
-
-                                });
-                                if (CheckedItems == null) {
-                                  CheckedItems = List.filled(lists.length, false);
-                                }
-
-                                return ListView.builder(
-                                    padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
-                                    itemCount: lists.length,
-                                    itemBuilder: (BuildContext context, int index) {
-                                      return new Container(
-                                        padding: EdgeInsets.only(top:10, bottom:10),
-                                        color: index%2==1 ? Color(0xfff3f8ff) : Colors.white,
-                                        child: Column(
-                                          children: <Widget>[
-                                            Container(
-                                              margin: EdgeInsets.only(top:10, left:20),
-                                              alignment: Alignment.centerLeft,
-                                              child: RichText(
-                                                text: TextSpan(
-                                                  text: 'Informatie profil  ${index}',
-                                                  style: TextStyle(
-                                                    color: Color(0xff2f80ed),
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w400,),
-                                                ),
-                                              ),
-                                            ),
-                                            Container(
-                                              margin: EdgeInsets.only(left:30, right:20, top:5),
-                                              child: RichText(
-                                                text: TextSpan(
-                                                  text: 'Aceasta este informatia corespondenta ${lists[index].toString()}',
-                                                  style: TextStyle(
-                                                    color: Colors.black54,
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w400,),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    });
-                              } else
-                                return Container();
-                            }),
-                      )),
-                ),
+              }),
+              builder: (context, snapshot) {
+                List lists = [];
+                if (snapshot.hasData) {
+                  lists.clear();
 
 
+                  Map < dynamic, dynamic > values = snapshot.data;
+                  values.forEach((key, values) {
+                    print(values);
+                    lists.add(values);
 
-              ],
-            )));
-  }
-}
+                  });
+                  if (CheckedItems == null) {
+                    CheckedItems = List.filled(lists.length, false);
+                  }
+
+                  return ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap: true,
+                      itemCount: lists.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return new Container(
+                          padding: EdgeInsets.only(top:10, bottom:10),
+                          color: index%2==1 ? Color(0xfff3f8ff) : Colors.white,
+                          child: Column(
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.only(top:10, left:20),
+                                alignment: Alignment.centerLeft,
+                                child: RichText(
+                                  text: TextSpan(
+                                    text: 'Informatie profil  ${index}',
+                                    style: TextStyle(
+                                      color: Color(0xff2f80ed),
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w400,),
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                margin: EdgeInsets.only(left:30, right:20, top:5),
+                                child: RichText(
+                                  text: TextSpan(
+                                    text: 'Aceasta este informatia corespondenta ${lists[index].toString()}',
+                                    style: TextStyle(
+                                      color: Colors.black54,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w400,),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      });
+                } else
+                  return Container();
+              }),
+        )),
+  ),
 ```
