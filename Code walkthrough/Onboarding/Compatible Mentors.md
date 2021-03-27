@@ -6,6 +6,6 @@ This is a dynamic page that will change after a mentee completes the quiz. It wi
 **The current progress done on the page**
 
 ![Compatible Mentors](./images/Compatible_Mentors_final.jpg)
-**The current progress done on the page**
+**The Planned result**
 
 ## 
