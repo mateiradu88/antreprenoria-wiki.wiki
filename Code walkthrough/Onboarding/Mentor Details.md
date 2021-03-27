@@ -89,6 +89,8 @@ The elements, ordered by the way they appear in the code are:
 
 ### Back button
 
+A simple IconButton component taking you to the previous page.
+
 ```dart
 Container(
   margin: EdgeInsets.only(top:10, left:0),
@@ -104,6 +106,8 @@ Container(
 ```
 
 ### Mentor name
+
+A simple textbox that will get the mentor's name from Firestore and display it here. It is a mockup for now.
 
 ```dart
 ///Detalii mentor header
@@ -123,6 +127,8 @@ Column(
 ```
 
 ### Mentor description and info
+
+A series of textboxes that will get some information abot the mentor from Firestore ("Founder@company" and the mentor's short description) and display it here. It is a mockup for now.
 
 ```dart
               Container(
@@ -170,6 +176,8 @@ Column(
 ## Content
 
 ### Areas of expertise FutureBuilder
+
+This FutureBuilder gets the mentor's areas of expertise form Firestore and display them here as a horizontal scrollable list.
 
 ```dart
 Container(
@@ -234,6 +242,8 @@ Container(
 ```
 
 ### Various info FutureBuilder
+
+This FutureBuilder gets the mentor's profile information (a list of short cards) and displays them in vertical scrollable list.
 
 ```dart
   Flexible(
