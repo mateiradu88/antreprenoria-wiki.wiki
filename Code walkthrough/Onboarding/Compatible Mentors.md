@@ -68,7 +68,7 @@ The elements, ordered by the way they appear in the code are:
   Widget build(BuildContext context) {
 
 
-    ///initializari screen sizes
+    ///SCREEN SIZE INITIALISATIONS
     Size _screenSize = MediaQuery.of(context).size;
     double _screenTopPadding = MediaQuery.of(context).viewPadding.top;
 
