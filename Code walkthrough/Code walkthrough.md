@@ -19,8 +19,6 @@ The libraries we used are:
 - [firebase_core: ^0.7.0]()
 - [firebase_auth: 0.20.0]()
 
-
-***^add links***
 ## Features
 
 We break down the code for each feature individually on the pages linked below.
