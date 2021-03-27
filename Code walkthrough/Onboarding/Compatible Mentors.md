@@ -2,11 +2,11 @@
 
 This is a dynamic page that will change after a mentee completes the quiz. It will show the mentors that are compatible with him and the mentee will be able to sendan aplication to 5 of them. This page is still in the works. Here we present the curret progress and the final result we want to achieve. We plan to introduce a compatibility metric, along with a couple of quality of life improvements.
 
-![Compatible Mentors](./images/Compatible_Mentors_prog.jpg)
+![Compatible Mentors progress](./images/Compatible_Mentors_prog.jpg)
 
 The current progress done on the page
 
-![Compatible Mentors](./images/Compatible_Mentors_final.jpg)
+![Compatible Mentors final](./images/Compatible_Mentors_final.jpg)
 
 The planned result
 
