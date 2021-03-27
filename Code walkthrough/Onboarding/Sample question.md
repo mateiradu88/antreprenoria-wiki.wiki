@@ -27,14 +27,14 @@ final firestoreInstance = FirebaseFirestore.instance;
 class _State extends State<question1> {
 
 
-  Map<String, bool> map1 = Map();
+  Map<String, bool> map1 = Map(); // THIS WILL STORE A MAP OF THE ANSWERS FILTERED BY THE QUERY FROM THE SEARCH BAR
 
-  List < bool > CheckedItems;
+  List < bool > CheckedItems;  // THIS STORES THE CHECKED CHECKBOXES
 
   List<String> newDataList = [];
-  List<String> lists;
+  List<String> lists;         // STORES THE ANSWERS TO BE SHOWN
 
-  FilterList(String value) {
+  FilterList(String value) {  // FILTERS THE LIST WITH THE QUERY FROM THE SEARCHBAR
     setState(() {
       newDataList = lists
           .where((string) => string.toLowerCase().contains(value.toLowerCase()))
@@ -231,65 +231,69 @@ This is a Builder widget that displays the list of possible answers as a lst of 
 
 
 ```dart
-child: FutureBuilder(
-future: firestoreInstance.collection("MentorQuestions").doc("Question4").get()then((DocumentSnapshot documentSnapshot) {
-    return documentSnapshot.data();
-}),
-builder: (context, AsyncSnapshot < Map > snapshot) {
-    lists = [];
-    if (snapshot.hasData) {
-        lists.clear();
-        Map < dynamic, dynamic > values = snapshot.data;
-        values.forEach((key, values) {
-            lists.add(values.toString());
-        });
-        if (CheckedItems == null) {
-            values.forEach((key, values) {
-                map1[values.toString()] = false;
-            });
-            CheckedItems = List.filled(lists.length, false);
-            newDataList = lists;
-        }
-        return new ListView.builder(
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            itemCount: newDataList.length,
-            itemBuilder: (BuildContext context, int index) {
-                return Card(
-                    child: new Container(
+Flexible(
+  child: Container(
+      margin: EdgeInsets.only(top: 10, left: 10, right: 10),
+      child: FutureBuilder(
+          future: firestoreInstance.collection("MentorQuestions").doc("Question4").get().then((DocumentSnapshot documentSnapshot) {
+            return documentSnapshot.data(); ///// GETS DATA FROM FIRESTORE
+          }),
+          builder: (context, AsyncSnapshot < Map > snapshot) {
+            lists = [];
+            if (snapshot.hasData) {
+              lists.clear();            
+              Map < dynamic, dynamic > values = snapshot.data;
+              values.forEach((key, values) {
+                lists.add(values.toString());   /////STORES THE QUESTIONS FROM FIREBSE INTO THE LIST TO BE SHOWN
+              });
+              if (CheckedItems == null) {
+                values.forEach((key, values) {
+                  map1[values.toString()] = false;
+                });
+                CheckedItems = List.filled(lists.length, false);
+                newDataList = lists;
+              }
+              return new ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  itemCount: newDataList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Card(
+                      child: new Container(
                         padding: new EdgeInsets.all(10.0),
                         child: Column(
-                            children: < Widget > [
-                                new CheckboxListTile(
-                                    controlAffinity: ListTileControlAffinity.leading,
-                                    activeColor: Colors.red,
-                                    dense: true,
-                                    //font change
-                                    title: new Text(
-                                        newDataList[index].toString(),
-                                        style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.w400,
-                                            letterSpacing: 0.5),
-                                    ),
-                                    value: map1[newDataList[index].toString()],
-                                    onChanged: (bool val) {
-                                        setState(() {
-                                            map1[newDataList[index].toString()] = val;
-                                        });
-                                    },
-                                )
-                            ],
+                          children: < Widget > [
+                            new CheckboxListTile(
+                              controlAffinity: ListTileControlAffinity.leading,
+                              activeColor: Colors.red,
+                              dense: true,
+                              //font change
+                              title: new Text(
+                                newDataList[index].toString(),
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w400,
+                                    letterSpacing: 0.5),
+                              ),
+                              value: map1[newDataList[index].toString()],
+                              onChanged: (bool val) {
+                                setState(() {
+                                  map1[newDataList[index].toString()] = val;
+                                });
+                              },
+                            )
+                          ],
                         ),
-                    ),
-                );
-            });
-    }
-    return Container(
-        height: 60.0,
-        child: new Center(child: new CircularProgressIndicator()),
-    );
-})),
+                      ),
+                    );
+                  });
+            }
+            return Container(
+              height: 60.0,
+              child: new Center(child: new CircularProgressIndicator()),
+            );
+          })),
+)
 ```
 
 ### Next question button (FAB)
