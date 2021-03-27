@@ -297,7 +297,7 @@ Flexible(
 
 ### Next question button (FAB)
 
-This is a Floating Action button used to take you to the next page.
+This is a set of Floating Action buttons used to take you to the next page or to the previous page.
 
 ```dart
 floatingActionButton: Align(
