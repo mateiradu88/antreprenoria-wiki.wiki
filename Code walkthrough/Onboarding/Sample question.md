@@ -2,7 +2,7 @@
 
 This page is a sample of the Question pages in the quiz. The mentees and mentors are expected to complete all of the questions to detrmine working compatibility. The data from this form will be then stored using Firestore (Not yet developed).
 
-![Sample question](./images/Sample_question.jpg) ***<- CHANGE THIS PHOTO***
+![Sample question](./images/Sample_question.jpg)
 
 ## Initialisations and  Head
 
