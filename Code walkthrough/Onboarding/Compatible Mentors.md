@@ -96,6 +96,8 @@ The elements, ordered by the way they appear in the code are:
 
 ### Back button
 
+A simple IconButton component taking you to the previous page.
+
 ```dart
 Container(     /////THE BACK BUTTON
   margin: EdgeInsets.only(top:10, left:0),
@@ -111,6 +113,8 @@ Container(     /////THE BACK BUTTON
 ```
 
 ### Page title
+
+A text span component writting out the name of the page.
 
 ```dart
 Container(     ///THE TITLE OF THE PAGE
@@ -138,6 +142,8 @@ Container(
 
 ### User instruction
 
+This is a textbox containing a user instruction ("Select 5 mentors to send your application to").
+
 ```dart
 Container(
   alignment: Alignment.centerLeft,
@@ -155,6 +161,8 @@ Container(
 ```
 
 ### Get started button
+
+This button is a mockup for now, but it will send the application to the selected mentors.
 
 ```dart
         Container(
@@ -176,6 +184,8 @@ Container(
 ## Content
 
 ### Compatible Mentors FutureBuilder
+
+This FutureBuilder component displays a verticle list of mentor's profiles (See [Mentor Details](./Mentor-Details)) which can be clicked on.
 
 ```dart
 Flexible(
