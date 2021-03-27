@@ -89,18 +89,20 @@ The elements, ordered by the way they appear in the code are:
 ### Back button
 
 ```dart
-                          Container(
-                            margin: EdgeInsets.only(top:10, left:0),
-                            alignment: Alignment.centerLeft,
-                            child: IconButton(
-                              color: Color(0xff6c7a8b),
-                              icon: Icon(Icons.arrow_back_ios),
-                              onPressed:(){
-                                Navigator.pop(context);
-                              },
-                            ),
-                          ),
+Container(
+  margin: EdgeInsets.only(top:10, left:0),
+  alignment: Alignment.centerLeft,
+  child: IconButton(
+    color: Color(0xff6c7a8b),
+    icon: Icon(Icons.arrow_back_ios),
+    onPressed:(){
+      Navigator.pop(context);
+    },
+  ),
+),
 ```
+
+### Mentor name
 
 ```dart
                           ///Detalii mentor header
@@ -117,6 +119,11 @@ The elements, ordered by the way they appear in the code are:
                                   ),
                                 ),
                               ),
+```
+
+### Mentor description and info
+
+```dart
                               Container(
                                 margin: EdgeInsets.only(top:5),
                                 child: RichText(
@@ -163,6 +170,10 @@ The elements, ordered by the way they appear in the code are:
                 ///END OF HEADER
 ```
 
+## Content
+
+### Areas of expertise FutureBuilder
+
 ```dart
                 Container(
                   color: Color(0xffddeafc),
@@ -181,7 +192,6 @@ The elements, ordered by the way they appear in the code are:
                 Container(
                     color: Color(0xffddeafc),
                     height: 60,
-                  // height: MediaQuery.of(context).size.height - 20,
                     padding: EdgeInsets.only(bottom: 10, left: 10, right: 10),
                     child: FutureBuilder(
                         future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
@@ -231,10 +241,13 @@ The elements, ordered by the way they appear in the code are:
                           } else
                             return Container();
                         })),
+```
+
+### Various info FutureBuilder
+
+```dart
                 Flexible(
                   child: Container(
-                    // height: MediaQuery.of(context).size.height - 20,
-
                       child: Center(
                         child: FutureBuilder(
                             future: firestoreInstance.collection("test").doc("testul").get().then((DocumentSnapshot documentSnapshot) {
