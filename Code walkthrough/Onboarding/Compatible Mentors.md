@@ -178,88 +178,75 @@ Container(
 ### Compatible Mentors FutureBuilder
 
 ```dart
-                Flexible(
-                  child: Container(
-                      margin: EdgeInsets.only(top: 10, left: 10, right: 10),
-                      child: FutureBuilder(
-                          future: firestoreInstance.collection("Mentors").get(),
-                          builder: (context, AsyncSnapshot <QuerySnapshot> snapshot) {
-                            List lists = [];
-
-                            if (snapshot.hasData) {
-                              lists.clear();
-
-                              lists = snapshot.data.docs;
-
-                              if (CheckedItems == null) {
-                                CheckedItems = List.filled(lists.length, false);
-                              }
-
-                              return ListView.builder(
+Flexible(
+  child: Container(
+      margin: EdgeInsets.only(top: 10, left: 10, right: 10),
+      child: FutureBuilder(
+          future: firestoreInstance.collection("Mentors").get(),
+          builder: (context, AsyncSnapshot <QuerySnapshot> snapshot) {
+            List lists = [];
+            if (snapshot.hasData) {
+              lists.clear();
+              lists = snapshot.data.docs;
+              if (CheckedItems == null) {
+                CheckedItems = List.filled(lists.length, false);
+              }
+              return ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  itemCount: lists.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return new Card(
+                      child: new Container(
+                        padding: new EdgeInsets.all(10.0),
+                        child: Column(
+                          children: <Widget>[
+                            new CheckboxListTile(
+                              activeColor: Colors.red,
+                              dense: true,
+                              title: Container(
+                                alignment: Alignment.centerLeft,
+                                child: FlatButton(
                                   padding: EdgeInsets.zero,
-                                  shrinkWrap: true,
-                                  itemCount: lists.length,
-                                  itemBuilder: (BuildContext context, int index) {
-                                    return new Card(
-                                      child: new Container(
-                                        padding: new EdgeInsets.all(10.0),
-                                        child: Column(
-                                          children: <Widget>[
-                                            new CheckboxListTile(
-                                              activeColor: Colors.red,
-                                              dense: true,
-                                              title: Container(
-                                                alignment: Alignment.centerLeft,
-                                                child: FlatButton(
-                                                  padding: EdgeInsets.zero,
-                                                  onPressed: (){
-                                                    Navigator.push(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                      builder: (context) => detailsMentor(),
-                                                    ));;
-                                                  },
-                                                  child: Text(
-                                                    snapshot.data.docs[index].data()['Nume'],
-                                                    style: TextStyle(
-                                                        fontSize: 20,
-                                                        fontWeight: FontWeight.w400,
-                                                        letterSpacing: 0.5),
-                                                  ),
-                                                ),
-                                              ),
-                                              subtitle: new Text(
-                                                "CEO @ ",
-                                                style: TextStyle(
-                                                    fontSize: 16,
-                                                    color: Colors.grey,
-                                                    fontWeight: FontWeight.w400,
-                                                    letterSpacing: 0.5),
-                                              ),
-                                              value: CheckedItems[index],
-
-                                              onChanged: (bool val) {
-                                                setState(() {
-                                                  CheckedItems[index] = val;
-                                                  print(CheckedItems);
-                                                });
-                                              },
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  });
-                            } else
-                              return Container();
-                          })),
-                ),
-              ],
-            )),
-
-
-
-    );
-  }
-}
+                                  onPressed: (){
+                                    Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => detailsMentor(),
+                                    ));;
+                                  },
+                                  child: Text(
+                                    snapshot.data.docs[index].data()['Nume'],
+                                    style: TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w400,
+                                        letterSpacing: 0.5),
+                                  ),
+                                ),
+                              ),
+                              subtitle: new Text(
+                                "CEO @ ",
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w400,
+                                    letterSpacing: 0.5),
+                              ),
+                              value: CheckedItems[index],
+                              onChanged: (bool val) {
+                                setState(() {
+                                  CheckedItems[index] = val;
+                                  print(CheckedItems);
+                                });
+                              },
+                            )
+                          ],
+                        ),
+                      ),
+                    );
+                  });
+            } else
+              return Container();
+          })),
+),
 ```
