@@ -2,11 +2,9 @@
 
 This page is a sample of the Question pages in the quiz. The mentees and mentors are expected to complete all of the questions to detrmine working compatibility. The data from this form will be then stored using Firestore (Not yet developed).
 
-![Sample question](./images/Sample_question.jpg)
+![Sample question](./images/Sample_question.jpg) ***<- CHANGE THIS PHOTO***
 
-This section of the code is the head and the set up of the server connection.
-
-## ***THIS NEEDS TO BE REDONE***
+## Initialisations and  Head
 
 ```dart
 import "package:flutter/material.dart";
@@ -16,6 +14,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:http/http.dart' as http;
 import "package:antreprenoria/mentee/menteeOnboarding/question2.dart";
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class question1 extends StatefulWidget {
 
@@ -23,35 +22,36 @@ class question1 extends StatefulWidget {
   State<StatefulWidget> createState() => new _State();
 }
 
+final firestoreInstance = FirebaseFirestore.instance;
+
 class _State extends State<question1> {
 
-  List DataListServices;
-  bool isInitialized;
-  List<bool> CheckedItems;
 
-  Future<String> _fetchServices() async {       /////// THIS SECTION CONNECTS TO THE SERVER ***ASK ALEX FOR MORE DATA***
-    final response = await http.get('http://10.0.2.2:5000/api/service');
-    DataListServices = json.decode(response.body);
-    print(DataListServices);
-    print(DataListServices.length);
+  Map<String, bool> map1 = Map();
 
+  List < bool > CheckedItems;
 
-    if(isInitialized == false)                   ////// THIS INITIALISES THE CheckedItems LIST SO IT WON'T RESET ON SETSTATE
-    {
-      CheckedItems = List.filled(DataListServices.length, false); 
-      isInitialized = true;
-    }
+  List<String> newDataList = [];
+  List<String> lists;
 
-    return "Succes";
+  FilterList(String value) {
+    setState(() {
+      newDataList = lists
+          .where((string) => string.toLowerCase().contains(value.toLowerCase()))
+          .toList();
+    });
   }
 
+
+  TextEditingController SearchController;
 
   initState() {
     super.initState();
-    isInitialized = false;
+    SearchController = TextEditingController();
   }
-
 ```
+
+## Page Body
 
 This is where the page body starts.
 
@@ -229,7 +229,6 @@ In this section of the code we have the main content of the page, the possible a
 
 This is a Builder widget that displays the list of possible answers as a lst of CheckboxListTile components and returns a loading animation until it receives the data.
 
-***Alex, do you belive we need more comments?***
 
 ```dart
 child: FutureBuilder(

@@ -8,10 +8,19 @@ We are curentlly using Firebase's [Firestore](https://firebase.google.com/docs/f
 
 ### Aplication
 
-The application is written in [Flutter](https://flutter.dev/) because it allows flexible
+The application is written in [Flutter](https://flutter.dev/) because it helps us make sure that the app runs well on any mobile device, indifferent of OS, and because out team has had previous experience with this SDK.
 
-***^^^Daca stii tu Alex sa imi zici ceva pentru aici m-ar ajuta mult (despre sturcutura generala a aplicatiei, ce chestii folosim pe acolo biblioteci, anything)***
+### Libraries
 
+The libraries we used are:
+
+- [http: ^0.12.2]()
+- [cloud_firestore: ^0.16.0+1]()
+- [firebase_core: ^0.7.0]()
+- [firebase_auth: 0.20.0]()
+
+
+***^add links***
 ## Features
 
 We break down the code for each feature individually on the pages linked below.
