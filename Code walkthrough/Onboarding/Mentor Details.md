@@ -47,11 +47,12 @@ The elements, ordered by the way they appear in the code are:
 
 - [Header](#header)
   - [Back button](#back-button)
-  - [Page title](#page-title)
-  - [User instruction](#user-instruction)
+  - [Mentor name](#mentor-name)
+  - [Mentor description and info](#mentor-description-and-info)
   - [Get started button](#get-started-button)
 - [Content](#content)
-  - [Compatible Mentors FutureBuilder](#compatible-mentors-futurebuilder)
+  - [Areas of expertise FutureBuilder](#areas-of-expertise-futurebuilder)
+  - [Various info FutureBuilder](#various-info-futurebuilder)
 
 ## Header
 
