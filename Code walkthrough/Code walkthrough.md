@@ -24,6 +24,6 @@ The libraries we used are:
 We break down the code for each feature individually on the pages linked below.
 
 - [SignUp System](./SignUp-System)
-- [Onbording](./Onboarding)
+- [Onboarding](./Onboarding)
 - [Mentor Dashboard](./Mentor-Dashboard)
 - [Mentee Dashboard](./Mentee-Dashboard)
