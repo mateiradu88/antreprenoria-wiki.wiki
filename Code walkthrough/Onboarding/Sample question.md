@@ -227,7 +227,7 @@ In this section of the code we have the main content of the page, the possible a
 
 ### Possible Answers FutureBuilder
 
-This is a Builder widget that displays the list of possible answers as a lst of CheckboxListTile components and returns a loading animation until it receives the data.
+This is a Builder widget that displays the list of possible answers as a list of CheckboxListTile components and returns a loading animation until it receives the data.
 
 ```dart
 Flexible(
